@@ -403,13 +403,19 @@ class Paths
                 var modKey:String = modsImages(key);
                 if(FileSystem.exists(modKey)) {
                         if(!currentTrackedAssets.exists(modKey)) {
-                                var newBitmap:BitmapData = BitmapData.fromFile(modKey);
-                                var newGraphic:FlxGraphic = FlxGraphic.fromBitmapData(newBitmap, false, modKey);
-                                newGraphic.persist = true;
-                                currentTrackedAssets.set(modKey, newGraphic);
+                                try {
+                                        var newBitmap:BitmapData = BitmapData.fromFile(modKey);
+                                        var newGraphic:FlxGraphic = FlxGraphic.fromBitmapData(newBitmap, false, modKey);
+                                        newGraphic.persist = true;
+                                        currentTrackedAssets.set(modKey, newGraphic);
+                                } catch(e:Dynamic) {
+                                        trace('Failed to load mod image: ' + modKey + ' - ' + e);
+                                }
                         }
-                        localTrackedAssets.push(modKey);
-                        return currentTrackedAssets.get(modKey);
+                        if (currentTrackedAssets.exists(modKey)) {
+                                localTrackedAssets.push(modKey);
+                                return currentTrackedAssets.get(modKey);
+                        }
                 }
                 #end
 
