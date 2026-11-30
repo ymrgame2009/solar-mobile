@@ -404,7 +404,8 @@ class Paths
                 if(FileSystem.exists(modKey)) {
                         if(!currentTrackedAssets.exists(modKey)) {
                                 try {
-                                        var newBitmap:BitmapData = BitmapData.fromFile(modKey);
+                                        var bytes = File.getBytes(modKey);
+                                        var newBitmap:BitmapData = BitmapData.fromBytes(bytes);
                                         if (newBitmap != null) {
                                                 var newGraphic:FlxGraphic = FlxGraphic.fromBitmapData(newBitmap, false, modKey);
                                                 newGraphic.persist = true;
@@ -476,7 +477,9 @@ class Paths
                 if(FileSystem.exists(file)) {
                         if(!currentTrackedSounds.exists(file)) {
                                 try {
-                                        var snd:Sound = Sound.fromFile(file);
+                                        var bytes = File.getBytes(file);
+                                        var snd:Sound = new Sound();
+                                        snd.loadCompressedDataFromByteArray(bytes, bytes.length);
                                         if (snd != null) {
                                                 currentTrackedSounds.set(file, snd);
                                         } else {
