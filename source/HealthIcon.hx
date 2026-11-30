@@ -45,6 +45,9 @@ class HealthIcon extends FlxSprite
                         if (file == null) {
                                 // Fallback: create a placeholder graphic if image is null
                                 makeGraphic(150, 150, FlxColor.MAGENTA);
+                                // Add dummy animation to prevent null curAnim crash in update()
+                                animation.add(char, [0], 0, false, isPlayer);
+                                animation.play(char);
                                 this.char = char;
                                 antialiasing = ClientPrefs.globalAntialiasing;
                                 return;
