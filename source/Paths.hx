@@ -513,7 +513,10 @@ class Paths
                         {
                                 try
                                 {
-                                        currentTrackedSounds.set(gottenPath, Sound.fromFile(diskPath));
+                                        var bytes = File.getBytes(diskPath);
+                                        var snd = new Sound();
+                                        snd.loadCompressedDataFromByteArray(bytes, bytes.length);
+                                        currentTrackedSounds.set(gottenPath, snd);
                                         soundLoaded = true;
                                 }
                                 catch (e:Dynamic)
@@ -530,7 +533,12 @@ class Paths
                                 try
                                 {
                                         if (OpenFlAssets.exists(assetKey, SOUND))
-                                                currentTrackedSounds.set(gottenPath, OpenFlAssets.getSound(assetKey));
+                                                {
+                                                        var bytes = OpenFlAssets.getBytes(assetKey);
+                                                        var snd = new Sound();
+                                                        snd.loadCompressedDataFromByteArray(bytes, bytes.length);
+                                                        currentTrackedSounds.set(gottenPath, snd);
+                                                }
                                         else
                                         {
                                                 // Try alternative path format for songs library (without assets/songs/ prefix)
@@ -538,7 +546,12 @@ class Paths
                                                 {
                                                         var altKey:String = 'songs:' + '$key.$SOUND_EXT';
                                                         if (OpenFlAssets.exists(altKey, SOUND))
-                                                                currentTrackedSounds.set(gottenPath, OpenFlAssets.getSound(altKey));
+                                                                {
+                                                                        var altBytes = OpenFlAssets.getBytes(altKey);
+                                                                        var altSnd = new Sound();
+                                                                        altSnd.loadCompressedDataFromByteArray(altBytes, altBytes.length);
+                                                                        currentTrackedSounds.set(gottenPath, altSnd);
+                                                                }
                                                         else
                                                         {
                                                                 trace('Sound asset not found: ' + assetKey + ' or ' + altKey);
@@ -567,7 +580,10 @@ class Paths
                                 trace('Sound asset not found: ' + assetKey);
                                 return null;
                         }
-                        currentTrackedSounds.set(gottenPath, OpenFlAssets.getSound(assetKey));
+                        var snd2 = new Sound();
+                        var bytes2 = OpenFlAssets.getBytes(assetKey);
+                        snd2.loadCompressedDataFromByteArray(bytes2, bytes2.length);
+                        currentTrackedSounds.set(gottenPath, snd2);
                         #end
                 }
                 localTrackedAssets.push(gottenPath);
