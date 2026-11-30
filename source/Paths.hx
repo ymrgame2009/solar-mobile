@@ -405,17 +405,23 @@ class Paths
                         if(!currentTrackedAssets.exists(modKey)) {
                                 try {
                                         var newBitmap:BitmapData = BitmapData.fromFile(modKey);
-                                        var newGraphic:FlxGraphic = FlxGraphic.fromBitmapData(newBitmap, false, modKey);
-                                        newGraphic.persist = true;
-                                        currentTrackedAssets.set(modKey, newGraphic);
+                                        if (newBitmap != null) {
+                                                var newGraphic:FlxGraphic = FlxGraphic.fromBitmapData(newBitmap, false, modKey);
+                                                newGraphic.persist = true;
+                                                currentTrackedAssets.set(modKey, newGraphic);
+                                        } else {
+                                                PlayState.logProgress('IMG null: ' + modKey);
+                                        }
                                 } catch(e:Dynamic) {
-                                        trace('Failed to load mod image: ' + modKey + ' - ' + e);
+                                        PlayState.logProgress('IMG fail: ' + modKey + ' - ' + e);
                                 }
                         }
                         if (currentTrackedAssets.exists(modKey)) {
                                 localTrackedAssets.push(modKey);
                                 return currentTrackedAssets.get(modKey);
                         }
+                } else {
+                        PlayState.logProgress('IMG not found: ' + modKey);
                 }
                 #end
 
@@ -470,14 +476,23 @@ class Paths
                 if(FileSystem.exists(file)) {
                         if(!currentTrackedSounds.exists(file)) {
                                 try {
-                                        currentTrackedSounds.set(file, Sound.fromFile(file));
+                                        var snd:Sound = Sound.fromFile(file);
+                                        if (snd != null) {
+                                                currentTrackedSounds.set(file, snd);
+                                        } else {
+                                                PlayState.logProgress('SND null: ' + file);
+                                        }
                                 } catch(e:Dynamic) {
-                                        trace('Failed to load mod sound: ' + e);
+                                        PlayState.logProgress('SND fail: ' + file + ' - ' + e);
                                         return null;
                                 }
                         }
-                        localTrackedAssets.push(key);
-                        return currentTrackedSounds.get(file);
+                        if (currentTrackedSounds.exists(file)) {
+                                localTrackedAssets.push(key);
+                                return currentTrackedSounds.get(file);
+                        }
+                } else {
+                        PlayState.logProgress('SND not found: ' + file);
                 }
                 #end
                 // I hate this so god damn much
