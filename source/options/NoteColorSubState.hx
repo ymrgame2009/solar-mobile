@@ -172,17 +172,17 @@ class NotesSubState extends MusicBeatSubstate
 		add(tipTxt);
 		updateTipText();
 
-		#if mobileC
-		addVirtualPad(LEFT_FULL, A_B_C);
-		virtualPad.buttonA.visible = false;
-		virtualPad.buttonA.active = false;
-		#end
 		FlxG.mouse.visible = true;
 	}
 
+	
+		#if mobileC
+		addVirtualPad(LEFT_FULL, A_B_C);
+		#end
+
 	function updateTipText()
 	{
-		tipTxt.text = "Press RELOAD to Reset the selected Note Part." + "\nClick the Note to switch between Normal and Pixel mode.";
+		tipTxt.text = "Press RELOAD to Reset the selected Note Part." + "\nPress CTRL to switch between Normal and Pixel mode.";
 	}
 
 	var _storedColor:FlxColor;
@@ -397,13 +397,6 @@ class NotesSubState extends MusicBeatSubstate
 				FlxG.sound.play(Paths.sound('scrollMenu'), 0.6);
 				updateColors();
 			}
-				else if (pointerOverlaps(skinNote))
-				{
-					onPixel = !onPixel;
-					spawnNotes();
-					updateNotes(true);
-					FlxG.sound.play(Paths.sound('scrollMenu'), 0.6);
-				}
 			else if (pointerY() >= hexTypeLine.y && pointerY() < hexTypeLine.y + hexTypeLine.height && Math.abs(pointerX() - 1000) <= 84)
 			{
 				hexTypeNum = 0;
@@ -581,15 +574,6 @@ class NotesSubState extends MusicBeatSubstate
 
 		var res:Int = !onPixel ? 160 : 17;
 		var modeGraphicName:String = !onPixel ? 'noteColorMenu/note' : 'noteColorMenu/notePixel';
-
-		skinNote = new FlxSprite(48, 24);
-		skinNote.loadGraphic(Paths.image(modeGraphicName), true, res, res);
-		skinNote.antialiasing = ClientPrefs.globalAntialiasing && !onPixel;
-		skinNote.setGraphicSize(68);
-		skinNote.updateHitbox();
-		skinNote.animation.add('anim', [0], 24, true);
-		skinNote.animation.play('anim', true);
-		add(skinNote);
 
 		for (i in 0...3)
 		{
