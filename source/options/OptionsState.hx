@@ -50,6 +50,11 @@ class OptionsState extends MusicBeatState
 
 	function openSelectedSubstate(label:String)
 	{
+		if (label != "Adjust Delay and Combo")
+		{
+			persistentUpdate = false;
+			removeTouchPad();
+		}
 		switch (label)
 		{
 			case 'Note Colors':
@@ -177,6 +182,7 @@ class OptionsState extends MusicBeatState
 
 		if (controls.BACK)
 		{
+			persistentUpdate = false;
 			FlxG.sound.play(Paths.sound('cancelMenu'));
 				if (PauseSubState.inPause)
 				{
