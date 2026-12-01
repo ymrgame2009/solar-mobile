@@ -139,9 +139,7 @@ class GameOverSubstate extends MusicBeatSubstate
                                                                 FlxG.sound.music.fadeIn(0.2, 1, 4);
                                                         }
                                                 });
-                                        } catch(e:Dynamic) {
-                                                PlayState.logProgress('jeffGameover sound CRASH: ' + Std.string(e));
-                                        }
+                                        } catch(e:Dynamic) {}
                                 }
                                 else
                                 {
@@ -170,23 +168,17 @@ class GameOverSubstate extends MusicBeatSubstate
         function coolStartDeath(?volume:Float = 1):Void
         {
                 try {
-                        PlayState.logProgress('coolStartDeath: loading ' + loopSoundName + ' from shared');
                         var snd = Paths.music(loopSoundName, 'shared');
                         if (snd == null) {
-                                PlayState.logProgress('coolStartDeath: not in shared, trying default');
                                 snd = Paths.music(loopSoundName);
                         }
                         if (snd != null) {
                                 // Use FlxG.sound.play with looped=true instead of playMusic
                                 // playMusic can crash on ARM64 when setting up the loop
                                 FlxG.sound.music = FlxG.sound.play(snd, volume, true);
-                                PlayState.logProgress('coolStartDeath: OK');
                         } else {
-                                PlayState.logProgress('coolStartDeath: sound is null, skipping');
                         }
-                } catch(e:Dynamic) {
-                        PlayState.logProgress('coolStartDeath CRASH: ' + Std.string(e));
-                }
+                } catch(e:Dynamic) {}
         }
 
         function endBullshit():Void
@@ -201,12 +193,8 @@ class GameOverSubstate extends MusicBeatSubstate
                                         var endSnd = Paths.music(endSoundName, 'shared');
                                         if (endSnd == null) endSnd = Paths.music(endSoundName);
                                         if (endSnd != null) FlxG.sound.play(endSnd);
-                                } catch(e:Dynamic) {
-                                        PlayState.logProgress('endBullshit sound CRASH: ' + Std.string(e));
-                                }
-                        } catch(e:Dynamic) {
-                                PlayState.logProgress('endBullshit sound CRASH: ' + Std.string(e));
-                        }
+                                } catch(e:Dynamic) {}
+                        } catch(e:Dynamic) {}
                         new FlxTimer().start(0.7, function(tmr:FlxTimer)
                         {
                                 FlxG.camera.fade(FlxColor.BLACK, 2, false, function()
@@ -214,7 +202,6 @@ class GameOverSubstate extends MusicBeatSubstate
                                         try {
                                                 MusicBeatState.resetState();
                                         } catch(e:Dynamic) {
-                                                PlayState.logProgress('resetState CRASH: ' + Std.string(e));
                                                 FlxG.resetState();
                                         }
                                 });

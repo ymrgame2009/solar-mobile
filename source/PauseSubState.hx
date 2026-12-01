@@ -172,6 +172,20 @@ class PauseSubState extends MusicBeatSubstate
 	var holdTime:Float = 0;
 	var cantUnpause:Float = 0.1;
 
+	override function closeSubState()
+	{
+		super.closeSubState();
+		persistentUpdate = true;
+
+		#if mobile
+		removeTouchPad();
+		addTouchPad(PlayState.chartingMode ? "LEFT_FULL" : "UP_DOWN", "A");
+		addTouchPadCamera();
+		#end
+
+		cantUnpause = 0.1;
+	}
+
 	override function update(elapsed:Float)
 	{
 		if (requireRestart)
@@ -321,6 +335,7 @@ class PauseSubState extends MusicBeatSubstate
 					regenMenu();
 				case "Gameplay Modifiers":
 					persistentUpdate = false;
+					removeTouchPad();
 					openSubState(new GameplayChangersSubstate());
 					GameplayChangersSubstate.inThePauseMenu = true;
 				case 'Toggle Practice Mode':
