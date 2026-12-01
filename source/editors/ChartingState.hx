@@ -62,6 +62,9 @@ import sys.io.File;
 @:access(flixel.system.FlxSound._sound)
 #end
 @:access(openfl.media.Sound.__buffer)
+#if mobile
+import mobile.StorageUtil;
+#end
 class ChartingState extends MusicBeatState
 {
         public static var noteTypeList:Array<String> = // Used for backwards compatibility with 0.1 - 0.3.2 charts, though, you should add your hardcoded custom note types here too.
@@ -488,6 +491,7 @@ class ChartingState extends MusicBeatState
 
                 #if mobile
                 addTouchPad("LEFT_FULL", "CHART_EDITOR");
+                addTouchPadCamera();
                 #end
 
                 super.create();
@@ -551,6 +555,10 @@ class ChartingState extends MusicBeatState
 
                 var reloadSongJson:FlxButton = new FlxButton(reloadSong.x, saveButton.y + 30, "Reload JSON", function()
                 {
+                        #if mobile
+                        persistentUpdate = false;
+                        removeTouchPad();
+                        #end
                         openSubState(new Prompt('This action will clear current progress.\n\nProceed?', 0, function()
                         {
                                 loadJson(_song.song.toLowerCase());
@@ -587,6 +595,10 @@ class ChartingState extends MusicBeatState
 
                 var clear_events:FlxButton = new FlxButton(320, 310, 'Clear events', function()
                 {
+                        #if mobile
+                        persistentUpdate = false;
+                        removeTouchPad();
+                        #end
                         openSubState(new Prompt('This action will clear current progress.\n\nProceed?', 0, clearEvents, null, ignoreWarnings));
                 });
                 clear_events.color = FlxColor.RED;
@@ -594,6 +606,10 @@ class ChartingState extends MusicBeatState
 
                 var clear_notes:FlxButton = new FlxButton(320, clear_events.y + 30, 'Clear notes', function()
                 {
+                        #if mobile
+                        persistentUpdate = false;
+                        removeTouchPad();
+                        #end
                         openSubState(new Prompt('This action will clear current progress.\n\nProceed?', 0, function()
                         {
                                 for (sec in 0..._song.notes.length)
@@ -1931,6 +1947,18 @@ class ChartingState extends MusicBeatState
 
         var lastConductorPos:Float;
         var colorSine:Float = 0;
+
+        override function closeSubState()
+        {
+                super.closeSubState();
+                persistentUpdate = true;
+
+                #if mobile
+                removeTouchPad();
+                addTouchPad("LEFT_FULL", "CHART_EDITOR");
+                addTouchPadCamera();
+                #end
+        }
 
         override function update(elapsed:Float)
         {
@@ -3914,11 +3942,15 @@ class ChartingState extends MusicBeatState
 
                 if ((data != null) && (data.length > 0))
                 {
+                        #if mobile
+                        StorageUtil.saveContent(Paths.formatToSongPath(_song.song) + ".json", data.trim());
+                        #else
                         _file = new FileReference();
                         _file.addEventListener(Event.COMPLETE, onSaveComplete);
                         _file.addEventListener(Event.CANCEL, onSaveCancel);
                         _file.addEventListener(IOErrorEvent.IO_ERROR, onSaveError);
                         _file.save(data.trim(), Paths.formatToSongPath(_song.song) + ".json");
+                        #end
                 }
         }
 
@@ -3942,11 +3974,15 @@ class ChartingState extends MusicBeatState
 
                 if ((data != null) && (data.length > 0))
                 {
+                        #if mobile
+                        StorageUtil.saveContent("events.json", data.trim());
+                        #else
                         _file = new FileReference();
                         _file.addEventListener(Event.COMPLETE, onSaveComplete);
                         _file.addEventListener(Event.CANCEL, onSaveCancel);
                         _file.addEventListener(IOErrorEvent.IO_ERROR, onSaveError);
                         _file.save(data.trim(), "events.json");
+                        #end
                 }
         }
 
