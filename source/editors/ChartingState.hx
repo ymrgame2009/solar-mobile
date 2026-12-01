@@ -3,6 +3,9 @@ package editors;
 #if desktop
 import Discord.DiscordClient;
 #end
+#if mobile
+import mobile.StorageUtil;
+#end
 import flash.geom.Rectangle;
 import haxe.Json;
 import haxe.format.JsonParser;
@@ -62,9 +65,6 @@ import sys.io.File;
 @:access(flixel.system.FlxSound._sound)
 #end
 @:access(openfl.media.Sound.__buffer)
-#if mobile
-import mobile.StorageUtil;
-#end
 class ChartingState extends MusicBeatState
 {
         public static var noteTypeList:Array<String> = // Used for backwards compatibility with 0.1 - 0.3.2 charts, though, you should add your hardcoded custom note types here too.
