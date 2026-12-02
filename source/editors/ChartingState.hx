@@ -557,7 +557,7 @@ class ChartingState extends MusicBeatState
                 {
                         #if mobile
                         persistentUpdate = false;
-                        removeTouchPad();
+                        if (touchPad != null) { touchPad.visible = false; touchPad.active = false; }
                         #end
                         openSubState(new Prompt('This action will clear current progress.\n\nProceed?', 0, function()
                         {
@@ -597,7 +597,7 @@ class ChartingState extends MusicBeatState
                 {
                         #if mobile
                         persistentUpdate = false;
-                        removeTouchPad();
+                        if (touchPad != null) { touchPad.visible = false; touchPad.active = false; }
                         #end
                         openSubState(new Prompt('This action will clear current progress.\n\nProceed?', 0, clearEvents, null, ignoreWarnings));
                 });
@@ -608,7 +608,7 @@ class ChartingState extends MusicBeatState
                 {
                         #if mobile
                         persistentUpdate = false;
-                        removeTouchPad();
+                        if (touchPad != null) { touchPad.visible = false; touchPad.active = false; }
                         #end
                         openSubState(new Prompt('This action will clear current progress.\n\nProceed?', 0, function()
                         {
@@ -1954,9 +1954,11 @@ class ChartingState extends MusicBeatState
                 persistentUpdate = true;
 
                 #if mobile
-                removeTouchPad();
-                addTouchPad("LEFT_FULL", "CHART_EDITOR");
-                addTouchPadCamera();
+                if (touchPad != null)
+                {
+                        touchPad.visible = true;
+                        touchPad.active = true;
+                }
                 #end
         }
 
@@ -2016,7 +2018,7 @@ class ChartingState extends MusicBeatState
                         {
                                 dummyArrow.visible = true;
                                 dummyArrow.x = Math.floor(touch.x / GRID_SIZE) * GRID_SIZE;
-                                if (touchPad.buttonY.pressed || FlxG.keys.pressed.SHIFT)
+                                if ((touchPad != null && touchPad.buttonY.pressed) || FlxG.keys.pressed.SHIFT)
                                         dummyArrow.y = touch.y;
                                 else
                                 {
@@ -2035,7 +2037,7 @@ class ChartingState extends MusicBeatState
                                         {
                                                 if (touch.overlaps(note))
                                                         {
-                                                                if (touchPad.buttonF.pressed)
+                                                                if ((touchPad != null && touchPad.buttonF.pressed))
                                                                 {
                                                                         selectNote(note);
                                                                 }
@@ -2053,7 +2055,7 @@ class ChartingState extends MusicBeatState
                                                         }
                                         });
                                 }
-                                else if (!touchPad.buttonF.pressed)
+                                else if (!(touchPad != null && touchPad.buttonF.pressed))
                                 {
                                         if (touch.x > gridBG.x
                                                 && touch.x < gridBG.x + gridBG.width
@@ -2186,12 +2188,12 @@ class ChartingState extends MusicBeatState
                 if (!blockInput)
                 {
                         #if mobile
-                        if (touchPad.buttonC.justPressed || FlxG.keys.justPressed.ESCAPE)
+                        if ((touchPad != null && touchPad.buttonC.justPressed) || FlxG.keys.justPressed.ESCAPE)
                         {
                                 autosaveSong();
                                 LoadingState.loadAndSwitchState(new editors.EditorPlayState(sectionStartTime()));
                         }
-                        if (touchPad.buttonA.justPressed || FlxG.keys.justPressed.ENTER)
+                        if ((touchPad != null && touchPad.buttonA.justPressed) || FlxG.keys.justPressed.ENTER)
                         {
                                 autosaveSong();
                                 FlxG.mouse.visible = false;
@@ -2205,17 +2207,17 @@ class ChartingState extends MusicBeatState
                         }
 
                         if(curSelectedNote != null && curSelectedNote[1] > -1) {
-                                if (touchPad.buttonDown2.justPressed || FlxG.keys.justPressed.E)
+                                if ((touchPad != null && touchPad.buttonDown2.justPressed) || FlxG.keys.justPressed.E)
                                 {
                                         changeNoteSustain(Conductor.stepCrochet);
                                 }
-                                if (touchPad.buttonUp2.justPressed || FlxG.keys.justPressed.Q)
+                                if ((touchPad != null && touchPad.buttonUp2.justPressed) || FlxG.keys.justPressed.Q)
                                 {
                                         changeNoteSustain(-Conductor.stepCrochet);
                                 }
                         }
 
-                        if (touchPad.buttonB.justPressed || FlxG.keys.justPressed.BACKSPACE) {
+                        if ((touchPad != null && touchPad.buttonB.justPressed) || FlxG.keys.justPressed.BACKSPACE) {
                                 PlayState.chartingMode = false;
                                 MusicBeatState.switchState(new editors.MasterEditorMenu());
                                 FlxG.sound.playMusic(Paths.music("freakyMenu-" + ClientPrefs.mmm));
@@ -2223,15 +2225,15 @@ class ChartingState extends MusicBeatState
                                 return;
                         }
 
-                        if(touchPad.buttonZ.justPressed || (FlxG.keys.justPressed.Z && FlxG.keys.pressed.CONTROL)) {
+                        if((touchPad != null && touchPad.buttonZ.justPressed) || (FlxG.keys.justPressed.Z && FlxG.keys.pressed.CONTROL)) {
                                 undo();
                         }
 
-                        if(touchPad.buttonV.justPressed || FlxG.keys.justPressed.Z && curZoom > 0 && !FlxG.keys.pressed.CONTROL) {
+                        if((touchPad != null && touchPad.buttonV.justPressed) || FlxG.keys.justPressed.Z && curZoom > 0 && !FlxG.keys.pressed.CONTROL) {
                                 --curZoom;
                                 updateZoom();
                         }
-                        if(touchPad.buttonD.justPressed || FlxG.keys.justPressed.X && curZoom < zoomList.length-1) {
+                        if((touchPad != null && touchPad.buttonD.justPressed) || FlxG.keys.justPressed.X && curZoom < zoomList.length-1) {
                                 curZoom++;
                                 updateZoom();
                         }
@@ -2252,7 +2254,7 @@ class ChartingState extends MusicBeatState
                                 }
                         }
 
-                        if (touchPad.buttonX.justPressed || FlxG.keys.justPressed.SPACE)
+                        if ((touchPad != null && touchPad.buttonX.justPressed) || FlxG.keys.justPressed.SPACE)
                         {
                                 if (FlxG.sound.music.playing)
                                 {
@@ -2307,17 +2309,17 @@ class ChartingState extends MusicBeatState
 
                         //ARROW VORTEX SHIT NO DEADASS
 
-                        if ((FlxG.keys.pressed.W || FlxG.keys.pressed.S) || (touchPad.buttonUp.pressed || touchPad.buttonDown.pressed))
+                        if ((FlxG.keys.pressed.W || FlxG.keys.pressed.S) || ((touchPad != null && touchPad.buttonUp.pressed) || (touchPad != null && touchPad.buttonDown.pressed)))
                         {
                                 FlxG.sound.music.pause();
 
                                 var holdingShift:Float = 1;
                                 if (FlxG.keys.pressed.CONTROL) holdingShift = 0.25;
-                                else if (touchPad.buttonY.pressed || FlxG.keys.pressed.SHIFT) holdingShift = 4;
+                                else if ((touchPad != null && touchPad.buttonY.pressed) || FlxG.keys.pressed.SHIFT) holdingShift = 4;
 
                                 var daTime:Float = 700 * FlxG.elapsed * holdingShift;
 
-                                if (touchPad.buttonUp.pressed || FlxG.keys.pressed.W)
+                                if ((touchPad != null && touchPad.buttonUp.pressed) || FlxG.keys.pressed.W)
                                 {
                                         FlxG.sound.music.time -= daTime;
                                 }
@@ -2352,7 +2354,7 @@ class ChartingState extends MusicBeatState
 
                         var style = currentType;
 
-                        if (touchPad.buttonY.pressed || FlxG.keys.pressed.SHIFT) {
+                        if ((touchPad != null && touchPad.buttonY.pressed) || FlxG.keys.pressed.SHIFT) {
                                 style = 3;
                         }
 
@@ -2447,12 +2449,12 @@ class ChartingState extends MusicBeatState
                                 }
                         }
                         var shiftThing:Int = 1;
-                        if (touchPad.buttonY.pressed || FlxG.keys.pressed.SHIFT)
+                        if ((touchPad != null && touchPad.buttonY.pressed) || FlxG.keys.pressed.SHIFT)
                                 shiftThing = 4;
 
-                        if (touchPad.buttonRight.justPressed || FlxG.keys.justPressed.D)
+                        if ((touchPad != null && touchPad.buttonRight.justPressed) || FlxG.keys.justPressed.D)
                                 changeSection(curSec + shiftThing);
-                        if (touchPad.buttonLeft.justPressed || FlxG.keys.justPressed.A) {
+                        if ((touchPad != null && touchPad.buttonLeft.justPressed) || FlxG.keys.justPressed.A) {
                                 if(curSec <= 0) {
                                         changeSection(_song.notes.length-1);
                                 } else {
@@ -2779,7 +2781,7 @@ class ChartingState extends MusicBeatState
                 if (!holdingShift && pressedRB || holdingShift && holdingRB)
                         playbackSpeed += 0.01;
                 #if mobile
-                if (touchPad.buttonG.justPressed || (FlxG.keys.pressed.ALT && (pressedLB || pressedRB || holdingLB || holdingRB)))
+                if ((touchPad != null && touchPad.buttonG.justPressed) || (FlxG.keys.pressed.ALT && (pressedLB || pressedRB || holdingLB || holdingRB)))
                         playbackSpeed = 1;
                 #else
                 if (FlxG.keys.pressed.ALT && (pressedLB || pressedRB || holdingLB || holdingRB))
