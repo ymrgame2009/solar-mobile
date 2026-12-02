@@ -1805,8 +1805,8 @@ class PlayState extends MusicBeatState
 		}
 
 		var video:MP4Handler = new MP4Handler();
-		video.playVideo(filepath);
-		video.finishCallback = function()
+		video.play(filepath);
+		video.onEndReached = function()
 		{
 			startAndEnd();
 			return;
