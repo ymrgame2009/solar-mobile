@@ -1805,12 +1805,11 @@ class PlayState extends MusicBeatState
 		}
 
 		var video:MP4Handler = new MP4Handler();
-		video.play(filepath);
-		video.onEndReached = function()
+		video.play(filepath, function()
 		{
 			startAndEnd();
 			return;
-		}
+		});
 		#else
 		FlxG.log.warn('Platform not supported!');
 		startAndEnd();
