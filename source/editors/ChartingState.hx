@@ -492,7 +492,6 @@ class ChartingState extends MusicBeatState
                 #if mobile
                 addTouchPad("LEFT_FULL", "CHART_EDITOR");
                 addTouchPadCamera();
-                touchPad.cameras = [camHUD];
                 #end
 
                 super.create();
@@ -1959,7 +1958,6 @@ class ChartingState extends MusicBeatState
                 {
                         touchPad.visible = true;
                         touchPad.active = true;
-                        touchPad.cameras = [camHUD];
                 }
                 #end
         }
