@@ -492,6 +492,7 @@ class ChartingState extends MusicBeatState
                 #if mobile
                 addTouchPad("LEFT_FULL", "CHART_EDITOR");
                 addTouchPadCamera();
+                touchPad.cameras = [camHUD];
                 #end
 
                 super.create();
@@ -1958,6 +1959,7 @@ class ChartingState extends MusicBeatState
                 {
                         touchPad.visible = true;
                         touchPad.active = true;
+                        touchPad.cameras = [camHUD];
                 }
                 #end
         }
@@ -2185,27 +2187,47 @@ class ChartingState extends MusicBeatState
                         }
                 }
 
+                // ESCAPE and ENTER always work, even when blockInput is true
+                #if mobile
+                if ((touchPad != null && touchPad.buttonC.justPressed) || FlxG.keys.justPressed.ESCAPE)
+                {
+                        autosaveSong();
+                        LoadingState.loadAndSwitchState(new editors.EditorPlayState(sectionStartTime()));
+                }
+                if ((touchPad != null && touchPad.buttonA.justPressed) || FlxG.keys.justPressed.ENTER)
+                {
+                        autosaveSong();
+                        FlxG.mouse.visible = false;
+                        PlayState.SONG = _song;
+                        FlxG.sound.music.stop();
+                        if(vocals != null) vocals.stop();
+
+                        //if(_song.stage == null) _song.stage = stageDropDown.selectedLabel;
+                        StageData.loadDirectory(_song);
+                        LoadingState.loadAndSwitchState(new PlayState());
+                }
+                #else
+                if (FlxG.keys.justPressed.ESCAPE)
+                {
+                        autosaveSong();
+                        LoadingState.loadAndSwitchState(new editors.EditorPlayState(sectionStartTime()));
+                }
+                if (FlxG.keys.justPressed.ENTER)
+                {
+                        autosaveSong();
+                        FlxG.mouse.visible = false;
+                        PlayState.SONG = _song;
+                        FlxG.sound.music.stop();
+                        if(vocals != null) vocals.stop();
+
+                        StageData.loadDirectory(_song);
+                        LoadingState.loadAndSwitchState(new PlayState());
+                }
+                #end
+
                 if (!blockInput)
                 {
                         #if mobile
-                        if ((touchPad != null && touchPad.buttonC.justPressed) || FlxG.keys.justPressed.ESCAPE)
-                        {
-                                autosaveSong();
-                                LoadingState.loadAndSwitchState(new editors.EditorPlayState(sectionStartTime()));
-                        }
-                        if ((touchPad != null && touchPad.buttonA.justPressed) || FlxG.keys.justPressed.ENTER)
-                        {
-                                autosaveSong();
-                                FlxG.mouse.visible = false;
-                                PlayState.SONG = _song;
-                                FlxG.sound.music.stop();
-                                if(vocals != null) vocals.stop();
-
-                                //if(_song.stage == null) _song.stage = stageDropDown.selectedLabel;
-                                StageData.loadDirectory(_song);
-                                LoadingState.loadAndSwitchState(new PlayState());
-                        }
-
                         if(curSelectedNote != null && curSelectedNote[1] > -1) {
                                 if ((touchPad != null && touchPad.buttonDown2.justPressed) || FlxG.keys.justPressed.E)
                                 {

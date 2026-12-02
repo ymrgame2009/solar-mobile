@@ -176,15 +176,6 @@ class PauseSubState extends MusicBeatSubstate
         {
                 super.closeSubState();
                 persistentUpdate = true;
-
-                #if mobile
-                if (touchPad != null)
-                {
-                        touchPad.visible = true;
-                        touchPad.active = true;
-                }
-                #end
-
                 cantUnpause = 0.1;
         }
 
@@ -337,11 +328,6 @@ class PauseSubState extends MusicBeatSubstate
                                         regenMenu();
                                 case "Gameplay Modifiers":
                                         persistentUpdate = false;
-                                        if (touchPad != null)
-                                        {
-                                                touchPad.visible = false;
-                                                touchPad.active = false;
-                                        }
                                         openSubState(new GameplayChangersSubstate());
                                         GameplayChangersSubstate.inThePauseMenu = true;
                                 case 'Toggle Practice Mode':
