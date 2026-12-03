@@ -1,6 +1,6 @@
 package editors;
 
-#if desktop
+#if DISCORD_ALLOWED
 import Discord.DiscordClient;
 #end
 #if mobile
@@ -492,6 +492,8 @@ class ChartingState extends MusicBeatState
                 #if mobile
                 addTouchPad("LEFT_FULL", "CHART_EDITOR");
                 addTouchPadCamera();
+                // Force all buttons to use touchPadCam (zoom=1) for correct touch mapping
+                touchPad.forEach(function(btn) { btn.cameras = [touchPadCam]; });
                 #end
 
                 super.create();
@@ -1958,6 +1960,7 @@ class ChartingState extends MusicBeatState
                 {
                         touchPad.visible = true;
                         touchPad.active = true;
+                        touchPad.forEach(function(btn) { btn.cameras = [touchPadCam]; });
                 }
                 #end
         }
