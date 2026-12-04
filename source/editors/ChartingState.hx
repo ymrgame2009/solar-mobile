@@ -1963,6 +1963,9 @@ class ChartingState extends MusicBeatState
 
         override function update(elapsed:Float)
         {
+                FlxG.watch.addQuick("touchPad", touchPad);
+                FlxG.watch.addQuick("btnC", touchPad != null ? touchPad.buttonC.justPressed : false);
+                
                 curStep = recalculateSteps();
 
                 if (FlxG.sound.music.time < 0)
