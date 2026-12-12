@@ -492,21 +492,21 @@ class ChartingState extends MusicBeatState
                 #if mobile
                 addTouchPad("LEFT_FULL", "CHART_EDITOR");
                 // Register onDown callbacks — onDown fires during updateButton() before input.update() clears justPressed
-                touchPad.buttonC.onDown.add(function() { _justPressedButtons.push("C"); });
-                touchPad.buttonA.onDown.add(function() { _justPressedButtons.push("A"); });
-                touchPad.buttonB.onDown.add(function() { _justPressedButtons.push("B"); });
-                touchPad.buttonX.onDown.add(function() { _justPressedButtons.push("X"); });
-                touchPad.buttonY.onDown.add(function() { _justPressedButtons.push("Y"); });
-                touchPad.buttonZ.onDown.add(function() { _justPressedButtons.push("Z"); });
-                touchPad.buttonV.onDown.add(function() { _justPressedButtons.push("V"); });
-                touchPad.buttonD.onDown.add(function() { _justPressedButtons.push("D"); });
-                touchPad.buttonG.onDown.add(function() { _justPressedButtons.push("G"); });
-                touchPad.buttonUp2.onDown.add(function() { _justPressedButtons.push("Up2"); });
-                touchPad.buttonDown2.onDown.add(function() { _justPressedButtons.push("Down2"); });
-                touchPad.buttonLeft.onDown.add(function() { _justPressedButtons.push("Left"); });
-                touchPad.buttonRight.onDown.add(function() { _justPressedButtons.push("Right"); });
-                touchPad.buttonUp.onDown.add(function() { _justPressedButtons.push("Up"); });
-                touchPad.buttonDown.onDown.add(function() { _justPressedButtons.push("Down"); });
+                touchPad.buttonC.onDown.callback = function() { _justPressedButtons.push("C"); };
+                touchPad.buttonA.onDown.callback = function() { _justPressedButtons.push("A"); };
+                touchPad.buttonB.onDown.callback = function() { _justPressedButtons.push("B"); };
+                touchPad.buttonX.onDown.callback = function() { _justPressedButtons.push("X"); };
+                touchPad.buttonY.onDown.callback = function() { _justPressedButtons.push("Y"); };
+                touchPad.buttonZ.onDown.callback = function() { _justPressedButtons.push("Z"); };
+                touchPad.buttonV.onDown.callback = function() { _justPressedButtons.push("V"); };
+                touchPad.buttonD.onDown.callback = function() { _justPressedButtons.push("D"); };
+                touchPad.buttonG.onDown.callback = function() { _justPressedButtons.push("G"); };
+                touchPad.buttonUp2.onDown.callback = function() { _justPressedButtons.push("Up2"); };
+                touchPad.buttonDown2.onDown.callback = function() { _justPressedButtons.push("Down2"); };
+                touchPad.buttonLeft.onDown.callback = function() { _justPressedButtons.push("Left"); };
+                touchPad.buttonRight.onDown.callback = function() { _justPressedButtons.push("Right"); };
+                touchPad.buttonUp.onDown.callback = function() { _justPressedButtons.push("Up"); };
+                touchPad.buttonDown.onDown.callback = function() { _justPressedButtons.push("Down"); };
                 #end
 
                 super.create();
@@ -559,14 +559,14 @@ class ChartingState extends MusicBeatState
                 var saveButton:FlxButton = new FlxButton(110, 8, "Save", function()
                 {
                         saveLevel();
-                });
+                };
 
                 var reloadSong:FlxButton = new FlxButton(saveButton.x + 90, saveButton.y, "Reload Audio", function()
                 {
                         currentSongName = Paths.formatToSongPath(UI_songTitle.text);
                         loadSong();
                         updateWaveform();
-                });
+                };
 
                 var reloadSongJson:FlxButton = new FlxButton(reloadSong.x, saveButton.y + 30, "Reload JSON", function()
                 {
@@ -578,13 +578,13 @@ class ChartingState extends MusicBeatState
                         {
                                 loadJson(_song.song.toLowerCase());
                         }, null, ignoreWarnings));
-                });
+                };
 
                 var loadAutosaveBtn:FlxButton = new FlxButton(reloadSongJson.x, reloadSongJson.y + 30, 'Load Autosave', function()
                 {
                         PlayState.SONG = Song.parseJSONshit(FlxG.save.data.autosave);
                         MusicBeatState.resetState();
-                });
+                };
 
                 var loadEventJson:FlxButton = new FlxButton(loadAutosaveBtn.x, loadAutosaveBtn.y + 30, 'Load Events', function()
                 {
@@ -601,12 +601,12 @@ class ChartingState extends MusicBeatState
                                 _song.events = events.events;
                                 changeSection(curSec);
                         }
-                });
+                };
 
                 var saveEvents:FlxButton = new FlxButton(110, reloadSongJson.y, 'Save Events', function()
                 {
                         saveEvents();
-                });
+                };
 
                 var clear_events:FlxButton = new FlxButton(320, 310, 'Clear events', function()
                 {
@@ -615,7 +615,7 @@ class ChartingState extends MusicBeatState
                         if (touchPad != null) { touchPad.visible = false; touchPad.active = false; }
                         #end
                         openSubState(new Prompt('This action will clear current progress.\n\nProceed?', 0, clearEvents, null, ignoreWarnings));
-                });
+                };
                 clear_events.color = FlxColor.RED;
                 clear_events.label.color = FlxColor.WHITE;
 
@@ -633,7 +633,7 @@ class ChartingState extends MusicBeatState
                                 }
                                 updateGrid();
                         }, null, ignoreWarnings));
-                });
+                };
                 clear_notes.color = FlxColor.RED;
                 clear_notes.label.color = FlxColor.WHITE;
 
@@ -693,7 +693,7 @@ class ChartingState extends MusicBeatState
                         {
                                 _song.player1 = characters[Std.parseInt(character)];
                                 updateHeads();
-                        });
+                        };
                 player1DropDown.selectedLabel = _song.player1;
                 blockPressWhileScrolling.push(player1DropDown);
 
@@ -702,7 +702,7 @@ class ChartingState extends MusicBeatState
                 {
                         _song.gfVersion = characters[Std.parseInt(character)];
                         updateHeads();
-                });
+                };
                 gfVersionDropDown.selectedLabel = _song.gfVersion;
                 blockPressWhileScrolling.push(gfVersionDropDown);
 
@@ -711,7 +711,7 @@ class ChartingState extends MusicBeatState
                 {
                         _song.player2 = characters[Std.parseInt(character)];
                         updateHeads();
-                });
+                };
                 player2DropDown.selectedLabel = _song.player2;
                 blockPressWhileScrolling.push(player2DropDown);
 
@@ -769,7 +769,7 @@ class ChartingState extends MusicBeatState
                         function(character:String)
                         {
                                 _song.stage = stages[Std.parseInt(character)];
-                        });
+                        };
                 stageDropDown.selectedLabel = _song.stage;
                 blockPressWhileScrolling.push(stageDropDown);
 
@@ -786,7 +786,7 @@ class ChartingState extends MusicBeatState
                 {
                         _song.arrowSkin = noteSkinInputText.text;
                         updateGrid();
-                });
+                };
 
                 var tab_group_song = new FlxUI(null, UI_box);
                 tab_group_song.name = "Song";
@@ -903,7 +903,7 @@ class ChartingState extends MusicBeatState
                                         notesCopied.push([strumTime, -1, copiedEventArray]);
                                 }
                         }
-                });
+                };
 
                 var pasteButton:FlxButton = new FlxButton(copyButton.x + 100, copyButton.y, "Paste Section", function()
                 {
@@ -949,7 +949,7 @@ class ChartingState extends MusicBeatState
                                 }
                         }
                         updateGrid();
-                });
+                };
 
                 var clearSectionButton:FlxButton = new FlxButton(pasteButton.x + 100, pasteButton.y, "Clear", function()
                 {
@@ -975,7 +975,7 @@ class ChartingState extends MusicBeatState
                         }
                         updateGrid();
                         updateNoteUI();
-                });
+                };
                 clearSectionButton.color = FlxColor.RED;
                 clearSectionButton.label.color = FlxColor.WHITE;
 
@@ -993,7 +993,7 @@ class ChartingState extends MusicBeatState
                                 _song.notes[curSec].sectionNotes[i] = note;
                         }
                         updateGrid();
-                });
+                };
 
                 var stepperCopy:FlxUINumericStepper = null;
                 var copyLastButton:FlxButton = new FlxButton(10, swapSection.y + 30, "Copy last section", function()
@@ -1030,7 +1030,7 @@ class ChartingState extends MusicBeatState
                                 }
                         }
                         updateGrid();
-                });
+                };
                 copyLastButton.setGraphicSize(80, 30);
                 copyLastButton.updateHitbox();
 
@@ -1062,7 +1062,7 @@ class ChartingState extends MusicBeatState
                         }
 
                         updateGrid();
-                });
+                };
                 var mirrorButton:FlxButton = new FlxButton(duetButton.x + 100, duetButton.y, "Mirror Notes", function()
                 {
                         var duetNotes:Array<Array<Dynamic>> = [];
@@ -1084,7 +1084,7 @@ class ChartingState extends MusicBeatState
                         }
 
                         updateGrid();
-                });
+                };
 
                 tab_group_section.add(new FlxText(stepperBeats.x, stepperBeats.y - 15, 0, 'Beats per Section:'));
                 tab_group_section.add(stepperBeats);
@@ -1183,7 +1183,7 @@ class ChartingState extends MusicBeatState
                                 curSelectedNote[3] = noteTypeIntMap.get(currentType);
                                 updateGrid();
                         }
-                });
+                };
                 blockPressWhileScrolling.push(noteTypeDropDown);
 
                 tab_group_note.add(new FlxText(10, 10, 0, 'Sustain length:'));
@@ -1217,7 +1217,7 @@ class ChartingState extends MusicBeatState
                 var doubleSpamNum:FlxButton = new FlxButton(stepperStackNum.x, stepperStackNum.y + 20, 'x2 Amount', function()
                 {
                         stepperStackNum.value *= 2;
-                });
+                };
                 doubleSpamNum.setGraphicSize(Std.int(doubleSpamNum.width), Std.int(doubleSpamNum.height));
                 doubleSpamNum.color = FlxColor.GREEN;
                 doubleSpamNum.label.color = FlxColor.WHITE;
@@ -1225,7 +1225,7 @@ class ChartingState extends MusicBeatState
                 var halfSpamNum:FlxButton = new FlxButton(doubleSpamNum.x + doubleSpamNum.width + 20, doubleSpamNum.y, 'x0.5 Amount', function()
                 {
                         stepperStackNum.value /= 2;
-                });
+                };
                 halfSpamNum.setGraphicSize(Std.int(halfSpamNum.width), Std.int(halfSpamNum.height));
                 halfSpamNum.color = FlxColor.RED;
                 halfSpamNum.label.color = FlxColor.WHITE;
@@ -1237,14 +1237,14 @@ class ChartingState extends MusicBeatState
                 var doubleSpamMult:FlxButton = new FlxButton(stepperStackOffset.x, stepperStackOffset.y + 20, 'x2 SM', function()
                 {
                         stepperStackOffset.value *= 2;
-                });
+                };
                 doubleSpamMult.color = FlxColor.GREEN;
                 doubleSpamMult.label.color = FlxColor.WHITE;
 
                 var halfSpamMult:FlxButton = new FlxButton(doubleSpamMult.x + doubleSpamMult.width + 20, doubleSpamMult.y, 'x0.5 SM', function()
                 {
                         stepperStackOffset.value /= 2;
-                });
+                };
                 halfSpamMult.setGraphicSize(Std.int(halfSpamMult.width), Std.int(halfSpamMult.height));
                 halfSpamMult.color = FlxColor.RED;
                 halfSpamMult.label.color = FlxColor.WHITE;
@@ -1260,14 +1260,14 @@ class ChartingState extends MusicBeatState
                 var doubleShrinker:FlxButton = new FlxButton(stepperShrinkAmount.x, stepperShrinkAmount.y + 20, 'x2 SH', function()
                 {
                         stepperShrinkAmount.value *= 2;
-                });
+                };
                 doubleShrinker.color = FlxColor.GREEN;
                 doubleShrinker.label.color = FlxColor.WHITE;
 
                 var halfShrinker:FlxButton = new FlxButton(doubleShrinker.x + doubleShrinker.width + 20, doubleShrinker.y, 'x0.5 SH', function()
                 {
                         stepperShrinkAmount.value /= 2;
-                });
+                };
                 halfShrinker.setGraphicSize(Std.int(halfShrinker.width), Std.int(halfShrinker.height));
                 halfShrinker.color = FlxColor.RED;
                 halfShrinker.label.color = FlxColor.WHITE;
@@ -1294,7 +1294,7 @@ class ChartingState extends MusicBeatState
                                 _song.notes[curSec].sectionNotes[i] = note;
                         }
                         updateGrid(false);
-                });
+                };
 
                 var stepperShiftSteps:FlxUINumericStepper = new FlxUINumericStepper(10, shrinkNotesButton.y + 30, 1, 1, -8192, 8192, 4);
                 stepperShiftSteps.name = 'shifter_amount';
@@ -1307,7 +1307,7 @@ class ChartingState extends MusicBeatState
                                 _song.notes[curSec].sectionNotes[i][0] += (stepperShiftSteps.value) * (15000 / Conductor.bpm);
                         }
                         updateGrid(false);
-                });
+                };
                 shiftNotesButton.setGraphicSize(Std.int(shiftNotesButton.width), Std.int(shiftNotesButton.height));
 
                 // ok im adding way too many spamcharting features LOL
@@ -1336,7 +1336,7 @@ class ChartingState extends MusicBeatState
                         }
                         _song.notes[curSec].sectionNotes.length <= 30000 ? updateGrid(false) : changeSection(curSec +
                                 1); // if there's now more than 30,000 notes in the same section then uh.. change to the next section so you don't suffer a crash
-                });
+                };
                 dupeNotesButton.setGraphicSize(Std.int(dupeNotesButton.width), Std.int(dupeNotesButton.height));
 
                 tab_group_stacking.add(check_stackActive);
@@ -1432,7 +1432,7 @@ class ChartingState extends MusicBeatState
                                 }
                                 updateGrid();
                         }
-                });
+                };
                 blockPressWhileScrolling.push(eventDropDown);
 
                 var text:FlxText = new FlxText(20, 90, 0, "Value 1:");
@@ -1470,7 +1470,7 @@ class ChartingState extends MusicBeatState
                                 changeEventSelected();
                                 updateGrid();
                         }
-                });
+                };
                 removeButton.setGraphicSize(Std.int(removeButton.height), Std.int(removeButton.height));
                 removeButton.updateHitbox();
                 removeButton.color = FlxColor.RED;
@@ -1489,7 +1489,7 @@ class ChartingState extends MusicBeatState
                                 changeEventSelected(1);
                                 updateGrid();
                         }
-                });
+                };
                 addButton.setGraphicSize(Std.int(removeButton.width), Std.int(removeButton.height));
                 addButton.updateHitbox();
                 addButton.color = FlxColor.GREEN;
@@ -1501,7 +1501,7 @@ class ChartingState extends MusicBeatState
                 var moveLeftButton:FlxButton = new FlxButton(addButton.x + addButton.width + 20, addButton.y, '<', function()
                 {
                         changeEventSelected(-1);
-                });
+                };
                 moveLeftButton.setGraphicSize(Std.int(addButton.width), Std.int(addButton.height));
                 moveLeftButton.updateHitbox();
                 moveLeftButton.label.size = 12;
@@ -1511,7 +1511,7 @@ class ChartingState extends MusicBeatState
                 var moveRightButton:FlxButton = new FlxButton(moveLeftButton.x + moveLeftButton.width + 10, moveLeftButton.y, '>', function()
                 {
                         changeEventSelected(1);
-                });
+                };
                 moveRightButton.setGraphicSize(Std.int(moveLeftButton.width), Std.int(moveLeftButton.height));
                 moveRightButton.updateHitbox();
                 moveRightButton.label.size = 12;
@@ -1676,7 +1676,7 @@ class ChartingState extends MusicBeatState
                 playSoundBf = new FlxUICheckBox(check_mute_inst.x, check_mute_vocals.y + 30, null, null, 'Play Sound (Boyfriend notes)', 100, function()
                 {
                         FlxG.save.data.chart_playSoundBf = playSoundBf.checked;
-                });
+                };
                 if (FlxG.save.data.chart_playSoundBf == null)
                         FlxG.save.data.chart_playSoundBf = false;
                 playSoundBf.checked = FlxG.save.data.chart_playSoundBf;
@@ -1684,7 +1684,7 @@ class ChartingState extends MusicBeatState
                 playSoundDad = new FlxUICheckBox(check_mute_inst.x + 120, playSoundBf.y, null, null, 'Play Sound (Opponent notes)', 100, function()
                 {
                         FlxG.save.data.chart_playSoundDad = playSoundDad.checked;
-                });
+                };
                 if (FlxG.save.data.chart_playSoundDad == null)
                         FlxG.save.data.chart_playSoundDad = false;
                 playSoundDad.checked = FlxG.save.data.chart_playSoundDad;
@@ -1692,7 +1692,7 @@ class ChartingState extends MusicBeatState
                 metronome = new FlxUICheckBox(10, 15, null, null, "Metronome Enabled", 100, function()
                 {
                         FlxG.save.data.chart_metronome = metronome.checked;
-                });
+                };
                 if (FlxG.save.data.chart_metronome == null)
                         FlxG.save.data.chart_metronome = false;
                 metronome.checked = FlxG.save.data.chart_metronome;
@@ -1705,7 +1705,7 @@ class ChartingState extends MusicBeatState
                 disableAutoScrolling = new FlxUICheckBox(metronome.x + 120, metronome.y, null, null, "Disable Autoscroll (Not Recommended)", 120, function()
                 {
                         FlxG.save.data.chart_noAutoScroll = disableAutoScrolling.checked;
-                });
+                };
                 if (FlxG.save.data.chart_noAutoScroll == null)
                         FlxG.save.data.chart_noAutoScroll = false;
                 disableAutoScrolling.checked = FlxG.save.data.chart_noAutoScroll;
@@ -1729,7 +1729,7 @@ class ChartingState extends MusicBeatState
                 var resetSpeed:FlxButton = new FlxButton(sliderRate.x * 2 - 100, sliderRate.y + 50, 'Reset', function()
                 {
                         playbackSpeed = 1.0;
-                });
+                };
 
                 tab_group_chart.add(new FlxText(metronomeStepper.x, metronomeStepper.y - 15, 0, 'BPM:'));
                 tab_group_chart.add(new FlxText(metronomeOffsetStepper.x, metronomeOffsetStepper.y - 15, 0, 'Offset (ms):'));
@@ -2071,7 +2071,7 @@ class ChartingState extends MusicBeatState
                                                                         deleteNote(note);
                                                                 }
                                                         }
-                                        });
+                                        };
                                 }
                                 else if (!(touchPad != null && touchPad.buttonF.pressed))
                                 {
@@ -2132,7 +2132,7 @@ class ChartingState extends MusicBeatState
                                                         deleteNote(note);
                                                 }
                                         }
-                                });
+                                };
                         }
                         else
                         {
@@ -2453,7 +2453,7 @@ class ChartingState extends MusicBeatState
                                                 var fuck:Float = CoolUtil.quantize(beat, snap) + increase; //(Math.floor((beat+snap) / snap) * snap);
                                                 feces = Conductor.beatToSeconds(fuck);
                                         }
-                                        FlxTween.tween(FlxG.sound.music, {time:feces}, 0.1, {ease:FlxEase.circOut});
+                                        FlxTween.tween(FlxG.sound.music, {time:feces}, 0.1, {ease:FlxEase.circOut};
                                         if(vocals != null) {
                                                 vocals.pause();
                                                 vocals.time = FlxG.sound.music.time;
@@ -2727,7 +2727,7 @@ class ChartingState extends MusicBeatState
                                                 var fuck:Float = CoolUtil.quantize(beat, snap) + increase; //(Math.floor((beat+snap) / snap) * snap);
                                                 feces = Conductor.beatToSeconds(fuck);
                                         }
-                                        FlxTween.tween(FlxG.sound.music, {time:feces}, 0.1, {ease:FlxEase.circOut});
+                                        FlxTween.tween(FlxG.sound.music, {time:feces}, 0.1, {ease:FlxEase.circOut};
                                         if(vocals != null) {
                                                 vocals.pause();
                                                 vocals.time = FlxG.sound.music.time;
@@ -2925,7 +2925,7 @@ class ChartingState extends MusicBeatState
                                         }
                                 }
                         }
-                });
+                };
 
                 if (metronome.checked && lastConductorPos != Conductor.songPosition)
                 {
@@ -3528,7 +3528,7 @@ class ChartingState extends MusicBeatState
                                         nextRenderedNotes.remove(event, true);
                                         event.destroy();
                                 }
-                        });
+                        };
                 }
 
                 if (_song.notes[curSec].changeBPM && _song.notes[curSec].bpm > 0)
@@ -3827,7 +3827,7 @@ class ChartingState extends MusicBeatState
                                                 deleteNote(note);
                                         delnote = true;
                                 }
-                        });
+                        };
                 }
 
                 if (!delnote)
@@ -3967,7 +3967,7 @@ class ChartingState extends MusicBeatState
         {
                 FlxG.save.data.autosave = Json.stringify({
                         "song": _song
-                });
+                };
                 FlxG.save.flush();
         }
 
