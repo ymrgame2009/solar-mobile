@@ -491,7 +491,22 @@ class ChartingState extends MusicBeatState
 
                 #if mobile
                 addTouchPad("LEFT_FULL", "CHART_EDITOR");
-                addTouchPadCamera();
+                // Register onDown callbacks — onDown fires during updateButton() before input.update() clears justPressed
+                touchPad.buttonC.onDown.add(function() { _justPressedButtons.push("C"); });
+                touchPad.buttonA.onDown.add(function() { _justPressedButtons.push("A"); });
+                touchPad.buttonB.onDown.add(function() { _justPressedButtons.push("B"); });
+                touchPad.buttonX.onDown.add(function() { _justPressedButtons.push("X"); });
+                touchPad.buttonY.onDown.add(function() { _justPressedButtons.push("Y"); });
+                touchPad.buttonZ.onDown.add(function() { _justPressedButtons.push("Z"); });
+                touchPad.buttonV.onDown.add(function() { _justPressedButtons.push("V"); });
+                touchPad.buttonD.onDown.add(function() { _justPressedButtons.push("D"); });
+                touchPad.buttonG.onDown.add(function() { _justPressedButtons.push("G"); });
+                touchPad.buttonUp2.onDown.add(function() { _justPressedButtons.push("Up2"); });
+                touchPad.buttonDown2.onDown.add(function() { _justPressedButtons.push("Down2"); });
+                touchPad.buttonLeft.onDown.add(function() { _justPressedButtons.push("Left"); });
+                touchPad.buttonRight.onDown.add(function() { _justPressedButtons.push("Right"); });
+                touchPad.buttonUp.onDown.add(function() { _justPressedButtons.push("Up"); });
+                touchPad.buttonDown.onDown.add(function() { _justPressedButtons.push("Down"); });
                 #end
 
                 super.create();
@@ -1946,6 +1961,9 @@ class ChartingState extends MusicBeatState
         }
 
         var lastConductorPos:Float;
+        #if mobile
+        var _justPressedButtons:Array<String> = [];
+        #end
         var colorSine:Float = 0;
 
         override function closeSubState()
@@ -2187,12 +2205,12 @@ class ChartingState extends MusicBeatState
 
                 // ESCAPE and ENTER always work, even when blockInput is true
                 #if mobile
-                if ((touchPad != null && touchPad.buttonC.justPressed) || FlxG.keys.justPressed.ESCAPE)
+                if (_justPressedButtons.contains("C") || FlxG.keys.justPressed.ESCAPE)
                 {
                         autosaveSong();
                         LoadingState.loadAndSwitchState(new editors.EditorPlayState(sectionStartTime()));
                 }
-                if ((touchPad != null && touchPad.buttonA.justPressed) || FlxG.keys.justPressed.ENTER)
+                if (_justPressedButtons.contains("A") || FlxG.keys.justPressed.ENTER)
                 {
                         autosaveSong();
                         FlxG.mouse.visible = false;
@@ -2227,17 +2245,17 @@ class ChartingState extends MusicBeatState
                 {
                         #if mobile
                         if(curSelectedNote != null && curSelectedNote[1] > -1) {
-                                if ((touchPad != null && touchPad.buttonDown2.justPressed) || FlxG.keys.justPressed.E)
+                                if (_justPressedButtons.contains("Down2") || FlxG.keys.justPressed.E)
                                 {
                                         changeNoteSustain(Conductor.stepCrochet);
                                 }
-                                if ((touchPad != null && touchPad.buttonUp2.justPressed) || FlxG.keys.justPressed.Q)
+                                if (_justPressedButtons.contains("Up2") || FlxG.keys.justPressed.Q)
                                 {
                                         changeNoteSustain(-Conductor.stepCrochet);
                                 }
                         }
 
-                        if ((touchPad != null && touchPad.buttonB.justPressed) || FlxG.keys.justPressed.BACKSPACE) {
+                        if (_justPressedButtons.contains("B") || FlxG.keys.justPressed.BACKSPACE) {
                                 PlayState.chartingMode = false;
                                 MusicBeatState.switchState(new editors.MasterEditorMenu());
                                 FlxG.sound.playMusic(Paths.music("freakyMenu-" + ClientPrefs.mmm));
@@ -2245,15 +2263,15 @@ class ChartingState extends MusicBeatState
                                 return;
                         }
 
-                        if((touchPad != null && touchPad.buttonZ.justPressed) || (FlxG.keys.justPressed.Z && FlxG.keys.pressed.CONTROL)) {
+                        if(_justPressedButtons.contains("Z") || (FlxG.keys.justPressed.Z && FlxG.keys.pressed.CONTROL)) {
                                 undo();
                         }
 
-                        if((touchPad != null && touchPad.buttonV.justPressed) || FlxG.keys.justPressed.Z && curZoom > 0 && !FlxG.keys.pressed.CONTROL) {
+                        if(_justPressedButtons.contains("V") || FlxG.keys.justPressed.Z && curZoom > 0 && !FlxG.keys.pressed.CONTROL) {
                                 --curZoom;
                                 updateZoom();
                         }
-                        if((touchPad != null && touchPad.buttonD.justPressed) || FlxG.keys.justPressed.X && curZoom < zoomList.length-1) {
+                        if(_justPressedButtons.contains("D") || FlxG.keys.justPressed.X && curZoom < zoomList.length-1) {
                                 curZoom++;
                                 updateZoom();
                         }
@@ -2274,7 +2292,7 @@ class ChartingState extends MusicBeatState
                                 }
                         }
 
-                        if ((touchPad != null && touchPad.buttonX.justPressed) || FlxG.keys.justPressed.SPACE)
+                        if (_justPressedButtons.contains("X") || FlxG.keys.justPressed.SPACE)
                         {
                                 if (FlxG.sound.music.playing)
                                 {
@@ -2472,9 +2490,9 @@ class ChartingState extends MusicBeatState
                         if ((touchPad != null && touchPad.buttonY.pressed) || FlxG.keys.pressed.SHIFT)
                                 shiftThing = 4;
 
-                        if ((touchPad != null && touchPad.buttonRight.justPressed) || FlxG.keys.justPressed.D)
+                        if (_justPressedButtons.contains("Right") || FlxG.keys.justPressed.D)
                                 changeSection(curSec + shiftThing);
-                        if ((touchPad != null && touchPad.buttonLeft.justPressed) || FlxG.keys.justPressed.A) {
+                        if (_justPressedButtons.contains("Left") || FlxG.keys.justPressed.A) {
                                 if(curSec <= 0) {
                                         changeSection(_song.notes.length-1);
                                 } else {
@@ -2801,7 +2819,7 @@ class ChartingState extends MusicBeatState
                 if (!holdingShift && pressedRB || holdingShift && holdingRB)
                         playbackSpeed += 0.01;
                 #if mobile
-                if ((touchPad != null && touchPad.buttonG.justPressed) || (FlxG.keys.pressed.ALT && (pressedLB || pressedRB || holdingLB || holdingRB)))
+                if (_justPressedButtons.contains("G") || (FlxG.keys.pressed.ALT && (pressedLB || pressedRB || holdingLB || holdingRB)))
                         playbackSpeed = 1;
                 #else
                 if (FlxG.keys.pressed.ALT && (pressedLB || pressedRB || holdingLB || holdingRB))
@@ -2921,7 +2939,14 @@ class ChartingState extends MusicBeatState
                         }
                 }
                 lastConductorPos = Conductor.songPosition;
+                #if mobile
+                // Clear saved buttons right before super.update() repopulates them
+                // (button checks above already consumed them)
+                _justPressedButtons.resize(0);
+                #end
                 super.update(elapsed);
+                // onDown callbacks fired during super.update() populated _justPressedButtons
+                // They'll be checked NEXT frame (before super.update())
         }
 
         function resetBuddies()
