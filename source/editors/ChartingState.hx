@@ -1964,6 +1964,9 @@ class ChartingState extends MusicBeatState
         #if mobile
         var _justPressedButtons:Array<String> = [];
         #end
+        #if mobile
+        var _justPressedButtons:Array<String> = [];
+        #end
         var colorSine:Float = 0;
 
         override function closeSubState()
